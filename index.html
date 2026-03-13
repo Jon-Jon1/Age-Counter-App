@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple AGE Counter APP - using Parallel Arrays</title>
+        <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .container {
+            background: #f4f6fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 50vh;
+            margin-top: 220px;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 3px 3px 8px gray;
+        }
+        h1 {
+            color: #2d3a4b;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        #ageInput {
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #bfc9d1;
+            border-radius: 5px;
+            margin-right: 10px;
+            width: 120px;
+        }
+        button {
+            padding: 10px 18px;
+            background: #4f8cff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .display {
+            margin-top: 35px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+            padding: 30px 40px;
+            min-width: 260px;
+        }
+        .display p {
+            font-size: 1.15rem;
+            color: #2d3a4b;
+            margin: 0;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Enter a Number</h1>
+        <input type="number" id="ageInput" />
+        <button onclick="addAge()">Add Age</button>
+        <div id="displayContainer">
+
+        </div>
+    </div>
+    <script>
+        let ages = [] // user-entered ages
+        let ageGroups = [10, 20, 30, 40] // predefined age groups
+        let ageCounts = [0, 0, 0, 0] // blank counts (parallel)
+
+        function addAge() {
+            let age = Number(document.getElementById("ageInput").value)
+            console.log(age)
+            // TODO 1: add age to ages array
+            ages.push(age)
+            // TODO 2: check which ageGroup it belongs to
+            if (age < ageGroups[1]) {
+                ageCounts[0]++
+            } else if (age < ageGroups[2]) {
+                ageCounts[1]++
+            } else {
+                ageCounts[2]++
+            }
+            // 0–19 → index 0
+            // 20–29 → index 1
+            // 30+ → index 2
+            // TODO 3: update ageCounts array
+            displayCount()
+            console.log(ageCounts)
+        }
+
+        function displayCount() {
+            ages.forEach(() => {
+                const html = `
+                <div class="display">    
+                    <p>
+                        Age Group 0-19: ${ageCounts[0]} <br/>
+                        Age Group 20-29: ${ageCounts[1]} <br/>
+                        Age Group 30+: ${ageCounts[2]} <br/>
+                    </p>
+                </div>
+                `
+                document.getElementById('displayContainer').innerHTML = html
+            })
+        }
+    </script>
+</body>
+</html>
